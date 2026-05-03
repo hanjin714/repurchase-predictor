@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 复购预测 - Web 管理界面</title>
+  <link rel="stylesheet" href="../styles/webui.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="../images/icon48.svg" alt="AI" class="sidebar-logo">
+        <span>AI 复购预测</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>工作台</span>
+        </a>
+        <a href="#customers" class="nav-item" data-tab="customers">
+          <span class="nav-icon">👥</span>
+          <span>客户管理</span>
+        </a>
+        <a href="#analysis" class="nav-item" data-tab="analysis">
+          <span class="nav-icon">🔮</span>
+          <span>预测分析</span>
+        </a>
+        <a href="#settings" class="nav-item" data-tab="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>设置</span>
+        </a>
+        <a href="#history" class="nav-item" data-tab="history">
+          <span class="nav-icon">📋</span>
+          <span>发送记录</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="version">v1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 工作台 -->
+      <section id="dashboard" class="tab-content active">
+        <h1>工作台</h1>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <div class="stat-value" id="totalCustomers">0</div>
+              <div class="stat-label">总客户数</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔮</div>
+            <div class="stat-info">
+              <div class="stat-value" id="predictHighPriority">0</div>
+              <div class="stat-label">高优先级（本周）</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📤</div>
+            <div class="stat-info">
+              <div class="stat-value" id="totalSent">0</div>
+              <div class="stat-label">本周已触达</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-info">
+              <div class="stat-value" id="avgRoi">0%</div>
+              <div class="stat-label">平均 ROI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>快速开始</h2>
+          <div class="quick-start">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h3>配置 API Key</h3>
+                <p>在设置页面填入你的 LLM API Key</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h3>导入客户数据</h3>
+                <p>上传 CSV 或连接电商平台</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h3>运行预测</h3>
+                <p>AI 自动分析购买周期并生成触达计划</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>最近预测</h2>
+          <div class="recent-list" id="recentList">
+            <p class="empty-state">暂无预测记录</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 客户管理 -->
+      <section id="customers" class="tab-content">
+        <h1>客户管理</h1>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" id="importCustomersBtn">
+            📥 导入客户
+          </button>
+          <button class="btn btn-secondary" id="connectPlatformBtn">
+            🔗 连接平台
+          </button>
+          <div class="search-box">
+            <input type="text" id="customerSearch" placeholder="搜索客户...">
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>客户名称</th>
+                <th>平台</th>
+                <th>购买次数</th>
+                <th>最近购买</th>
+                <th>购买周期</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="customerTableBody">
+              <tr>
+                <td colspan="7" class="empty-state">暂无客户数据</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination" id="customerPagination"></div>
+      </section>
+
+      <!-- 预测分析 -->
+      <section id="analysis" class="tab-content">
+        <h1>预测分析</h1>
+
+        <div class="card">
+          <h2>预测参数</h2>
+          <div class="form-grid">
+            <div class="form-item">
+              <label>选择品类</label>
+              <select id="analysisCategory">
+                <option value="all">全部品类</option>
+                <option value="护肤">护肤</option>
+                <option value="彩妆">彩妆</option>
+                <option value="食品">食品</option>
+                <option value="服装">服装</option>
+              </select>
+            </div>
+            <div class="form-item">
+              <label>提前天数</label>
+              <input type="number" id="analysisAdvanceDays" value="3" min="1" max="7">
+            </div>
+            <div class="form-item">
+              <label>置信度阈值</label>
+              <select id="analysisConfidence">
+                <option value="all">全部</option>
+                <option value="high">高置信</option>
+                <option value="medium">中置信</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-large" id="runAnalysisBtn">
+            🔮 开始预测分析
+          </button>
+        </div>
+
+        <div class="card" id="analysisResults" style="display: none;">
+          <h2>分析结果</h2>
+
+          <div class="stats-cards">
+            <div class="stat-card high">
+              <div class="stat-value" id="resultHighCount">0</div>
+              <div class="stat-label">高优先级</div>
+            </div>
+            <div class="stat-card medium">
+              <div class="stat-value" id="resultMediumCount">0</div>
+              <div class="stat-label">中优先级</div>
+            </div>
+            <div class="stat-card excluded">
+              <div class="stat-value" id="resultExcludedCount">0</div>
+              <div class="stat-label">已排除</div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-success" id="sendAllBtn">
+              📤 发送全部触达
+            </button>
+            <button class="btn btn-secondary" id="exportResultBtn">
+              📥 导出结果
+            </button>
+          </div>
+
+          <div class="result-list" id="resultList"></div>
+        </div>
+      </section>
+
+      <!-- 设置 -->
+      <section id="settings" class="tab-content">
+        <h1>设置</h1>
+
+        <div class="card">
+          <h2>🔑 LLM API 配置</h2>
+          <div class="form-item full-width">
+            <label>API Key</label>
+            <input type="password" id="settingsApiKey" placeholder="输入你的 API Key">
+            <small>用于调用 AI 进行购买周期预测分析。支持 OpenAI、Claude 或兼容 API。</small>
+          </div>
+          <div class="form-grid">
+            <div class="form-item">
+              <label>API 地址</label>
+              <input type="text" id="settingsApiEndpoint" placeholder="https://api.openai.com/v1">
+            </div>
+            <div class="form-item">
+              <label>模型</label>
+              <select id="settingsModel">
+                <option value="gpt-4o">GPT-4o</option>
+                <option value="gpt-4o-mini">GPT-4o Mini</option>
+                <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+                <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>📤 触达设置</h2>
+          <div class="form-grid">
+            <div class="form-item">
+              <label>默认触达渠道</label>
+              <select id="settingsChannel">
+                <option value="wechat">微信服务号</option>
+                <option value="sms">短信</option>
+                <option value="email">邮件</option>
+                <option value="app_push">APP推送</option>
+              </select>
+            </div>
+            <div class="form-item">
+              <label>提前触达天数</label>
+              <input type="number" id="settingsAdvanceDays" value="3" min="1" max="7">
+            </div>
+            <div class="form-item">
+              <label>日预算上限</label>
+              <input type="number" id="settingsBudget" value="500" min="100">
+            </div>
+            <div class="form-item">
+              <label>优惠力度</label>
+              <select id="settingsDiscount">
+                <option value="low">小额（品类均价5%）</option>
+                <option value="medium" selected>中等（品类均价10%）</option>
+                <option value="high">大额（品类均价15%）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🔗 平台连接</h2>
+          <div class="platform-list">
+            <div class="platform-item">
+              <div class="platform-info">
+                <span class="platform-icon">🛒</span>
+                <span>Shopify</span>
+                <span class="platform-status disconnected">未连接</span>
+              </div>
+              <button class="btn btn-small">连接</button>
+            </div>
+            <div class="platform-item">
+              <div class="platform-info">
+                <span class="platform-icon">🏪</span>
+                <span>有赞</span>
+                <span class="platform-status disconnected">未连接</span>
+              </div>
+              <button class="btn btn-small">连接</button>
+            </div>
+            <div class="platform-item">
+              <div class="platform-info">
+                <span class="platform-icon">🛍️</span>
+                <span>WooCommerce</span>
+                <span class="platform-status disconnected">未连接</span>
+              </div>
+              <button class="btn btn-small">连接</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-large" id="saveSettingsBtn">
+          💾 保存设置
+        </button>
+      </section>
+
+      <!-- 发送记录 -->
+      <section id="history" class="tab-content">
+        <h1>发送记录</h1>
+
+        <div class="toolbar">
+          <div class="date-filter">
+            <input type="date" id="historyDateFrom">
+            <span>至</span>
+            <input type="date" id="historyDateTo">
+          </div>
+          <button class="btn btn-secondary" id="exportHistoryBtn">
+            📥 导出记录
+          </button>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>客户</th>
+                <th>品类</th>
+                <th>渠道</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="5" class="empty-state">暂无发送记录</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination" id="historyPagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 导入弹窗 -->
+  <div class="modal" id="importModal">
+    <div class="modal-content">
+      <h2>导入客户数据</h2>
+      <div class="modal-body">
+        <div class="upload-area" id="uploadArea">
+          <p>拖拽 CSV 文件到这里，或点击选择文件</p>
+          <input type="file" id="fileInput" accept=".csv" style="display: none;">
+          <button class="btn btn-secondary" id="selectFileBtn">选择文件</button>
+        </div>
+        <div class="upload-preview" id="uploadPreview" style="display: none;">
+          <p id="fileName"></p>
+          <p id="fileInfo"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelImportBtn">取消</button>
+        <button class="btn btn-primary" id="confirmImportBtn">导入</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/webui.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "skill_name": "repurchase-predictor",
+  "version": "1.1.0",
+  "description": "智能复购预测精准触达",
+
+  "default_params": {
+    "advance_days": 3,
+    "validity_days": 7,
+    "min_purchase_count": 2,
+    "max_cv_threshold": 0.5,
+    "send_time_slots": ["10:00", "20:00"],
+    "min_interval_days": 15,
+    "prediction_window_days": 5,
+    "default_channel": "wechat"
+  },
+
+  "coupon_rules": {
+    "max_discount_rate": 0.1,
+    "min_discount": 1.0,
+    "max_discount": 50.0,
+    "use_condition_rate": 0.8
+  },
+
+  "confidence_thresholds": {
+    "high": {
+      "min_purchase_count": 5,
+      "max_cv": 0.3
+    },
+    "medium": {
+      "min_purchase_count": 3,
+      "max_cv": 0.5
+    },
+    "low": {
+      "min_purchase_count": 2
+    }
+  },
+
+  "kpi_targets": {
+    "repurchase_rate_min": 15,
+    "touch_response_rate_min": 30,
+    "roi_min": 3.0,
+    "prediction_accuracy_min": 60
+  },
+
+  "supported_categories": [
+    "护肤",
+    "彩妆",
+    "日清家清",
+    "食品保健品",
+    "服装配件"
+  ],
+
+  "supported_channels": [
+    "wechat",
+    "sms",
+    "email",
+    "app_push"
+  ],
+
+  "data_retention": {
+    "purchase_history_days": 365,
+    "touch_history_days": 90,
+    "report_history_days": 30
+  }
+}

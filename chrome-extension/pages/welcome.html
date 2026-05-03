@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欢迎使用 AI 复购预测</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .logo img {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 30px;
+    }
+    .features {
+      margin-bottom: 30px;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .feature:last-child { border-bottom: none; }
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .feature-icon.purple { background: #ede9fe; }
+    .feature-icon.blue { background: #dbeafe; }
+    .feature-icon.green { background: #d1fae5; }
+    .feature-text h3 { font-size: 14px; color: #1e293b; }
+    .feature-text p { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn:hover { background: #4f46e5; }
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 30px;
+      text-align: center;
+    }
+    .step {
+      padding: 15px 10px;
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      background: #6366f1;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step-text { font-size: 11px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <img src="../images/icon128.svg" alt="AI 复购预测">
+    </div>
+    <h1>AI 复购预测助手</h1>
+    <p class="subtitle">基于购买周期预测，在最佳时机触达客户，推动复购</p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon purple">🔮</div>
+        <div class="feature-text">
+          <h3>智能预测购买周期</h3>
+          <p>AI 分析每个客户的购买节奏，精准预测复购时机</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon blue">📊</div>
+        <div class="feature-text">
+          <h3>优先级排序</h3>
+          <p>自动识别高价值客户，预算花在刀刃上</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon green">📤</div>
+        <div class="feature-text">
+          <h3>一键触达</h3>
+          <p>支持微信、短信、邮件等多种触达方式</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">打开客户页面</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">点击分析按钮</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">发送触达消息</div>
+      </div>
+    </div>
+
+    <a href="#" class="btn" onclick="window.close(); return false;">
+      开始使用
+    </a>
+  </div>
+</body>
+</html>
