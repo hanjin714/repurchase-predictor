@@ -59,7 +59,7 @@ Then:
 1. Open `chrome://extensions/`
 2. Enable Developer mode
 3. Click `Load unpacked`
-4. Select the `commerce-claw/extension` folder
+4. Select the `extension` folder
 5. Paste the gateway token from `~/.commerce-claw/config.json` into the extension popup
 
 ## 6. Use It
