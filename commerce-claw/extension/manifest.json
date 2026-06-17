@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Commerce Claw",
+  "version": "0.1.0",
+  "description": "Learns merchant backends and connects them to the local Commerce Claw gateway.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8731/*", "http://localhost:8731/*", "https://*/*", "http://*/*"],
+  "action": {
+    "default_title": "Commerce Claw",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

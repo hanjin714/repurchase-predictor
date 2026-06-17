@@ -1,6 +1,18 @@
 # Architecture
 
-Commerce Claw is intentionally split into five layers.
+Commerce Claw is intentionally split into six layers.
+
+## 0. CLI And Local Gateway
+
+The CLI initializes local configuration, stores model-provider metadata, starts the gateway, and guides extension installation.
+
+The local gateway is the control plane:
+
+- Receives backend page maps from the Chrome extension.
+- Stores learned backend structure.
+- Mediates browser commands.
+- Enforces action policy before the extension acts.
+- Exposes state for the desktop app or future UI.
 
 ## 1. RPA Runtime
 
@@ -41,4 +53,3 @@ Agents read memory and propose actions. The first agent is repurchase prediction
 The evolution loop is Hermes-like: it reviews outcomes, updates operating policies, and records why the change happened.
 
 Initial evolution should tune policy, not rewrite code. Code self-modification can come later behind a review gate.
-

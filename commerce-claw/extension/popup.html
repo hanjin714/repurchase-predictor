@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commerce Claw</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>Commerce Claw</strong>
+        <span id="status">Checking gateway</span>
+      </header>
+      <label>
+        Gateway URL
+        <input id="gateway-url" type="text" />
+      </label>
+      <label>
+        Gateway token
+        <input id="gateway-token" type="password" />
+      </label>
+      <button id="save">Save</button>
+      <p>
+        The extension learns the current merchant backend and sends page maps to the local gateway.
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

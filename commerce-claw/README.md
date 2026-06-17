@@ -33,6 +33,28 @@ npm run typecheck
 npm run demo
 ```
 
+## OpenClaw-Like Runtime
+
+Commerce Claw now includes the first install/control chain:
+
+```text
+CLI
+  -> Local Gateway
+  -> Chrome Extension
+  -> Merchant Backend
+```
+
+Use the CLI to initialize local config, configure the model provider, locate the extension, and start the gateway.
+
+```bash
+npm run claw -- init
+npm run claw -- config model --provider openai --model gpt-4.1 --api-key-env OPENAI_API_KEY
+npm run gateway
+npm run claw -- browser install
+```
+
+See [Install And Run](./docs/INSTALL.md) for the full flow.
+
 ## Interactive Preview
 
 Open `preview.html` to see the product flow:

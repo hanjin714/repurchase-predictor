@@ -24,6 +24,9 @@ memory/*.json
 # Logs
 *.log
 
+# Node
+node_modules/
+
 # Chrome Extension specific
 *.crx
 *.xpi

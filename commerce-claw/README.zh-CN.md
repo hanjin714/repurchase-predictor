@@ -32,12 +32,37 @@ Commerce Claw 是一个 Claw 化的电商 RPA Agent。它运行在商家身边�
 - 动作审批策略
 - Hermes-style 自我迭代回路
 - 双语交互预览页
+- CLI 初始化与模型配置
+- 本地 Gateway
+- Chrome Extension
 
 ```bash
 npm install
 npm run typecheck
 npm run demo
 ```
+
+## OpenClaw-like 运行方式
+
+当前结构已经切到：
+
+```text
+CLI
+  -> Local Gateway
+  -> Chrome Extension
+  -> Merchant Backend
+```
+
+常用命令：
+
+```bash
+npm run claw -- init
+npm run claw -- config model --provider openai --model gpt-4.1 --api-key-env OPENAI_API_KEY
+npm run gateway
+npm run claw -- browser install
+```
+
+完整流程见 [Install And Run](./docs/INSTALL.md)。
 
 ## 交互预览
 

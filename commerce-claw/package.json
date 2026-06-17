@@ -6,7 +6,10 @@
   "description": "A claw-style commerce RPA agent that observes merchant backends, builds memory, and evolves operating policies.",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "demo": "tsx examples/run-repurchase-cycle.ts"
+    "demo": "tsx examples/run-repurchase-cycle.ts",
+    "claw": "tsx cli/index.ts",
+    "gateway": "tsx gateway/server.ts",
+    "extension:pack": "node scripts/pack-extension.mjs"
   },
   "dependencies": {
     "zod": "^3.23.8"
