@@ -119,10 +119,15 @@ textarea {
   text-align: left;
 }
 
-.nav-item span {
+.nav-item > span:first-child {
   color: #91aa9c;
   font-size: 12px;
   width: 24px;
+}
+
+.nav-item > span:last-child {
+  flex: 1;
+  width: auto;
 }
 
 .nav-item.active {
@@ -185,6 +190,37 @@ h1 {
 
 h2 {
   font-size: 18px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.language-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.lang {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang.active {
+  background: #1d2522;
+  color: #fff;
 }
 
 .status-pill {

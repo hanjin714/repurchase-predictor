@@ -2,6 +2,11 @@
 
 Commerce Claw is a claw-style ecommerce RPA agent. It is designed to run beside a merchant, observe authorized merchant backends, normalize commerce data, build long-term memory, and execute approved operating actions.
 
+English is the primary project language. Chinese is supported for merchant-facing copy and local market documentation.
+
+- English: this README
+- 中文: [README.zh-CN.md](./README.zh-CN.md)
+
 The first useful loop is:
 
 1. Observe merchant backend data.
@@ -38,3 +43,5 @@ Open `preview.html` to see the product flow:
 - Executable operation manual generation.
 - Natural-language task planning.
 - Hermes-style policy evolution.
+
+The preview defaults to English and includes an EN/中文 language switch.

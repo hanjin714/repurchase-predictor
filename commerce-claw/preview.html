@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,54 +13,54 @@
           <div class="mark">C</div>
           <div>
             <div class="name">Commerce Claw</div>
-            <div class="sub">后台认知与执行 Agent</div>
+            <div class="sub" data-i18n="brandSub">Merchant backend cognition and execution agent</div>
           </div>
         </div>
 
         <section class="panel compact">
-          <div class="label">当前商家</div>
+          <div class="label" data-i18n="currentMerchant">Current merchant</div>
           <div class="merchant">
             <strong>Demo Skin Lab</strong>
-            <span>Shopify Admin · 已授权</span>
+            <span data-i18n="merchantStatus">Shopify Admin · Authorized</span>
           </div>
         </section>
 
         <nav class="nav" aria-label="Agent stages">
           <button class="nav-item active" data-stage="discover">
             <span>01</span>
-            平台发现
+            <span data-i18n="navDiscover">Platform discovery</span>
           </button>
           <button class="nav-item" data-stage="map">
             <span>02</span>
-            后台建图
+            <span data-i18n="navMap">Backend mapping</span>
           </button>
           <button class="nav-item" data-stage="manual">
             <span>03</span>
-            说明书生成
+            <span data-i18n="navManual">Manual generation</span>
           </button>
           <button class="nav-item" data-stage="execute">
             <span>04</span>
-            自主执行
+            <span data-i18n="navExecute">Autonomous execution</span>
           </button>
           <button class="nav-item" data-stage="evolve">
             <span>05</span>
-            自我迭代
+            <span data-i18n="navEvolve">Self-evolution</span>
           </button>
         </nav>
 
         <section class="panel compact trust">
-          <div class="label">执行权限</div>
+          <div class="label" data-i18n="executionPermissions">Execution permissions</div>
           <div class="trust-row">
-            <span>观察</span>
-            <strong>自动</strong>
+            <span data-i18n="observe">Observe</span>
+            <strong data-i18n="automatic">Automatic</strong>
           </div>
           <div class="trust-row">
-            <span>低风险</span>
-            <strong>需确认</strong>
+            <span data-i18n="lowRisk">Low risk</span>
+            <strong data-i18n="needsApproval">Needs approval</strong>
           </div>
           <div class="trust-row">
-            <span>高风险</span>
-            <strong>禁止自动</strong>
+            <span data-i18n="highRisk">High risk</span>
+            <strong data-i18n="neverAuto">Never automatic</strong>
           </div>
         </section>
       </aside>
@@ -69,11 +69,17 @@
         <header class="topbar">
           <div>
             <p class="eyebrow">Live Preview</p>
-            <h1>首次登录后，Agent 先学会“这个后台怎么工作”。</h1>
+            <h1 data-i18n="heroTitle">After first login, the agent learns how this merchant backend works.</h1>
           </div>
-          <div class="status-pill">
-            <span class="dot"></span>
-            学习模式
+          <div class="top-actions">
+            <div class="language-toggle" aria-label="Language">
+              <button class="lang active" data-lang="en">EN</button>
+              <button class="lang" data-lang="zh">中文</button>
+            </div>
+            <div class="status-pill">
+              <span class="dot"></span>
+              <span data-i18n="learningMode">Learning mode</span>
+            </div>
           </div>
         </header>
 
@@ -87,23 +93,23 @@
             </div>
             <div class="mock-admin">
               <div class="admin-menu">
-                <button data-node="nav-dashboard">概览</button>
-                <button data-node="nav-orders" class="selected">订单</button>
-                <button data-node="nav-customers">客户</button>
-                <button data-node="nav-products">商品</button>
-                <button data-node="nav-discounts">折扣</button>
-                <button data-node="nav-ads">广告</button>
+                <button data-node="nav-dashboard" data-i18n="adminOverview">Overview</button>
+                <button data-node="nav-orders" class="selected" data-i18n="adminOrders">Orders</button>
+                <button data-node="nav-customers" data-i18n="adminCustomers">Customers</button>
+                <button data-node="nav-products" data-i18n="adminProducts">Products</button>
+                <button data-node="nav-discounts" data-i18n="adminDiscounts">Discounts</button>
+                <button data-node="nav-ads" data-i18n="adminAds">Ads</button>
               </div>
               <div class="admin-page">
                 <div class="page-head">
                   <div>
-                    <span class="mini-label">订单管理</span>
+                    <span class="mini-label" data-i18n="ordersManagement">Order management</span>
                     <h2>Orders</h2>
                   </div>
                   <div class="page-actions">
-                    <button data-node="btn-export">导出</button>
-                    <button data-node="btn-filter">筛选</button>
-                    <button data-node="btn-create">创建订单</button>
+                    <button data-node="btn-export" data-i18n="export">Export</button>
+                    <button data-node="btn-filter" data-i18n="filter">Filter</button>
+                    <button data-node="btn-create" data-i18n="createOrder">Create order</button>
                   </div>
                 </div>
                 <div class="scan-target high" style="--x: 72%; --y: 20%; --w: 18%; --h: 9%"></div>
@@ -111,10 +117,10 @@
                 <table>
                   <thead>
                     <tr>
-                      <th>订单</th>
-                      <th>客户</th>
-                      <th>金额</th>
-                      <th>状态</th>
+                      <th data-i18n="order">Order</th>
+                      <th data-i18n="customer">Customer</th>
+                      <th data-i18n="amount">Amount</th>
+                      <th data-i18n="status">Status</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -122,25 +128,25 @@
                       <td>#1041</td>
                       <td>Zhang San</td>
                       <td>¥145</td>
-                      <td><span class="tag paid">已支付</span></td>
+                      <td><span class="tag paid" data-i18n="paid">Paid</span></td>
                     </tr>
                     <tr>
                       <td>#1040</td>
                       <td>Li Si</td>
                       <td>¥329</td>
-                      <td><span class="tag paid">已支付</span></td>
+                      <td><span class="tag paid" data-i18n="paid">Paid</span></td>
                     </tr>
                     <tr>
                       <td>#1039</td>
                       <td>Wang Wu</td>
                       <td>¥89</td>
-                      <td><span class="tag pending">待处理</span></td>
+                      <td><span class="tag pending" data-i18n="pending">Pending</span></td>
                     </tr>
                   </tbody>
                 </table>
                 <div class="drawer">
-                  <strong>识别到悬浮面板</strong>
-                  <span>筛选条件 · 日期范围 · 订单状态 · 标签</span>
+                  <strong data-i18n="drawerDetected">Floating panel detected</strong>
+                  <span data-i18n="drawerContent">Filters · Date range · Order status · Tags</span>
                 </div>
               </div>
             </div>
@@ -150,15 +156,15 @@
             <div class="agent-header">
               <div>
                 <p class="eyebrow">Cognitive Map</p>
-                <h2 id="stage-title">平台发现</h2>
+                <h2 id="stage-title">Platform discovery</h2>
               </div>
-              <button class="ghost" id="run-scan">运行扫描</button>
+              <button class="ghost" id="run-scan" data-i18n="runScan">Run scan</button>
             </div>
             <div class="progress">
               <div id="progress-bar"></div>
             </div>
             <div id="stage-copy" class="stage-copy">
-              识别当前登录域名、后台框架、主导航、页面 URL 结构和权限状态。
+              Detect the signed-in domain, admin framework, main navigation, URL patterns, and permission state.
             </div>
             <div class="signals" id="signals"></div>
           </div>
@@ -168,8 +174,8 @@
           <div class="panel graph-panel">
             <div class="section-head">
               <div>
-                <p class="eyebrow">后台说明书</p>
-                <h2>Agent 记住的页面与动作</h2>
+                <p class="eyebrow" data-i18n="manualEyebrow">Backend manual</p>
+                <h2 data-i18n="manualTitle">Pages and actions the agent remembers</h2>
               </div>
               <span id="manual-count">0 条</span>
             </div>
@@ -180,12 +186,12 @@
             <div class="section-head">
               <div>
                 <p class="eyebrow">Natural Language Ops</p>
-                <h2>告诉它你要什么</h2>
+                <h2 data-i18n="commandTitle">Tell it what you want</h2>
               </div>
             </div>
             <div class="command-box">
-              <textarea id="command" spellcheck="false">我要找出未来 7 天可能复购洁面产品的客户，并给他们创建定向优惠券，但发出前需要我确认。</textarea>
-              <button id="plan-action">生成执行计划</button>
+              <textarea id="command" spellcheck="false">Find customers likely to repurchase cleanser products in the next 7 days, create targeted coupons for them, and ask me before sending anything.</textarea>
+              <button id="plan-action" data-i18n="generatePlan">Generate execution plan</button>
             </div>
             <div class="plan" id="plan"></div>
           </div>
