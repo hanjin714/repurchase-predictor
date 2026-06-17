@@ -9,6 +9,7 @@ import { MockShopifyAdapter } from "../src/adapters/mock-shopify-adapter.js";
 
 type GatewayState = {
   pageMaps: BackendPageMap[];
+  pageMapsBySession: Map<string, BackendPageMap[]>;
   commands: Map<string, BrowserCommand[]>;
   results: BrowserCommandResult[];
 };
@@ -16,6 +17,7 @@ type GatewayState = {
 const config = await loadConfig();
 const state: GatewayState = {
   pageMaps: [],
+  pageMapsBySession: new Map(),
   commands: new Map(),
   results: []
 };
@@ -62,11 +64,23 @@ async function route(req: IncomingMessage, res: ServerResponse) {
 
   if (req.method === "POST" && url.pathname === "/v1/extension/page-map") {
     const pageMap = await readJson<BackendPageMap>(req);
+    const validation = validatePageMap(pageMap);
+    if (!validation.ok) {
+      json(res, 400, { ok: false, error: validation.reason });
+      return;
+    }
+
     state.pageMaps.push(pageMap);
+    const sessionMaps = state.pageMapsBySession.get(pageMap.sessionId) ?? [];
+    sessionMaps.push(pageMap);
+    state.pageMapsBySession.set(pageMap.sessionId, sessionMaps.slice(-20));
+
     json(res, 200, {
       ok: true,
       learnedElements: pageMap.elements.length,
-      learnedTables: pageMap.tables.length
+      learnedForms: pageMap.forms.length,
+      learnedTables: pageMap.tables.length,
+      pageSignature: pageMap.pageSignature
     });
     return;
   }
@@ -89,7 +103,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   if (req.method === "POST" && url.pathname === "/v1/agent/plan") {
     const body = await readJson<{ sessionId?: string; intent: string }>(req);
     const sessionId = body.sessionId ?? "default";
-    const latestMap = state.pageMaps.at(-1);
+    const latestMap = getLatestPageMap(sessionId);
     const commands = createCommandsFromIntent(body.intent, latestMap);
     const executable = commands.filter((command) => command.risk === "read" || command.risk === "low");
     const awaitingApproval = commands.filter((command) => command.risk !== "read" && command.risk !== "low");
@@ -139,14 +153,23 @@ async function route(req: IncomingMessage, res: ServerResponse) {
 function createCommandsFromIntent(intent: string, pageMap?: BackendPageMap): BrowserCommand[] {
   const commands: BrowserCommand[] = [];
   const lower = intent.toLowerCase();
-  const filter = pageMap?.elements.find((element) => /filter|筛选/i.test(element.label));
-  const exportButton = pageMap?.elements.find((element) => /export|导出/i.test(element.label));
+  const filter = findBestElement(pageMap, {
+    label: /filter|search|筛选|搜索/i,
+    action: /open filters|search records/i,
+    maxRisk: "low"
+  });
+  const exportButton = findBestElement(pageMap, {
+    label: /export|audience|导出|人群/i,
+    action: /export data/i,
+    maxRisk: "medium"
+  });
 
   if (filter?.selector) {
     commands.push({
       id: randomUUID(),
       type: "click",
       selector: filter.selector,
+      selectorCandidates: filter.selectorCandidates,
       reason: "Open filters to narrow the commerce dataset before analysis.",
       risk: "low"
     });
@@ -157,6 +180,7 @@ function createCommandsFromIntent(intent: string, pageMap?: BackendPageMap): Bro
       id: randomUUID(),
       type: "click",
       selector: exportButton.selector,
+      selectorCandidates: exportButton.selectorCandidates,
       reason: "Export the selected audience or dataset after approval.",
       risk: "medium"
     });
@@ -173,6 +197,55 @@ function createCommandsFromIntent(intent: string, pageMap?: BackendPageMap): Bro
   }
 
   return commands;
+}
+
+function getLatestPageMap(sessionId: string): BackendPageMap | undefined {
+  return state.pageMapsBySession.get(sessionId)?.at(-1) ?? state.pageMaps.at(-1);
+}
+
+function findBestElement(
+  pageMap: BackendPageMap | undefined,
+  query: {
+    label: RegExp;
+    action: RegExp;
+    maxRisk: "read" | "low" | "medium" | "high";
+  }
+) {
+  if (!pageMap) return undefined;
+  const riskRank = { read: 0, low: 1, medium: 2, high: 3 };
+  const candidates = pageMap.elements
+    .filter((element) => !element.disabled)
+    .filter((element) => riskRank[element.risk] <= riskRank[query.maxRisk])
+    .map((element) => {
+      let score = element.confidence ?? 0.4;
+      if (query.label.test(element.label)) score += 0.35;
+      if (query.action.test(element.inferredAction)) score += 0.35;
+      if (element.context?.nearestHeading && /order|customer|audience|订单|客户|人群/i.test(element.context.nearestHeading)) score += 0.1;
+      if (element.selector?.startsWith("[data-commerce-claw-id")) score += 0.05;
+      return { element, score };
+    })
+    .filter((candidate) => candidate.score >= 0.65)
+    .sort((a, b) => b.score - a.score);
+  return candidates[0]?.element;
+}
+
+function validatePageMap(pageMap: BackendPageMap): { ok: true } | { ok: false; reason: string } {
+  if (!pageMap.sessionId || !pageMap.url || !pageMap.observedAt) {
+    return { ok: false, reason: "Page map is missing required session/url metadata." };
+  }
+  if (!Array.isArray(pageMap.elements) || pageMap.elements.length > 500) {
+    return { ok: false, reason: "Page map element count is invalid." };
+  }
+  if (!Array.isArray(pageMap.tables) || !Array.isArray(pageMap.forms)) {
+    return { ok: false, reason: "Page map tables/forms must be arrays." };
+  }
+  try {
+    const parsed = new URL(pageMap.url);
+    if (!["http:", "https:"].includes(parsed.protocol)) return { ok: false, reason: "Unsupported page URL protocol." };
+  } catch {
+    return { ok: false, reason: "Page URL is invalid." };
+  }
+  return { ok: true };
 }
 
 function isAuthorized(req: IncomingMessage): boolean {

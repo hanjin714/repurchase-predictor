@@ -15,11 +15,25 @@ export type BackendElement = {
   kind: BackendElementKind;
   label: string;
   selector?: string;
+  selectorCandidates?: string[];
   role?: string;
   href?: string;
+  disabled?: boolean;
   risk: BackendElementRisk;
+  confidence: number;
   inferredAction: string;
   visibleText?: string;
+  context?: {
+    sectionLabel?: string;
+    nearestHeading?: string;
+    formLabel?: string;
+  };
+  bounds?: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
 };
 
 export type BackendPageMap = {
@@ -29,7 +43,14 @@ export type BackendPageMap = {
   url: string;
   title: string;
   observedAt: string;
+  pageSignature: string;
   elements: BackendElement[];
+  forms: Array<{
+    id: string;
+    label: string;
+    fieldLabels: string[];
+    actionHints: string[];
+  }>;
   tables: Array<{
     id: string;
     label: string;
@@ -43,6 +64,7 @@ export type BrowserCommand =
       id: string;
       type: "click";
       selector: string;
+      selectorCandidates?: string[];
       reason: string;
       risk: BackendElementRisk;
     }
@@ -50,6 +72,7 @@ export type BrowserCommand =
       id: string;
       type: "fill";
       selector: string;
+      selectorCandidates?: string[];
       value: string;
       reason: string;
       risk: BackendElementRisk;
@@ -58,6 +81,7 @@ export type BrowserCommand =
       id: string;
       type: "read";
       selector: string;
+      selectorCandidates?: string[];
       reason: string;
       risk: "read";
     };

@@ -61,6 +61,7 @@ See [Install And Run](./docs/INSTALL.md) for the full flow.
 - [Install And Run](./docs/INSTALL.md)
 - [Backend Cartographer](./docs/BACKEND_CARTOGRAPHER.md)
 - [Control Protocol](./docs/CONTROL_PROTOCOL.md)
+- [RPA Methodology](./docs/RPA_METHOD.md)
 - [MVP Plan](./docs/MVP.md)
 - [Internationalization](./docs/I18N.md)
 
