@@ -1,0 +1,40 @@
+# Commerce Claw
+
+Commerce Claw is a claw-style ecommerce RPA agent. It is designed to run beside a merchant, observe authorized merchant backends, normalize commerce data, build long-term memory, and execute approved operating actions.
+
+The first useful loop is:
+
+1. Observe merchant backend data.
+2. Store normalized orders, customers, products, campaigns, and coupons.
+3. Run operating agents such as repurchase prediction.
+4. Propose or execute approved actions.
+5. Review outcomes and evolve policies.
+
+## Product Shape
+
+- Local-first desktop app or browser extension plus local companion.
+- Merchant supplies their own model API key.
+- Platform adapters read logged-in merchant backends.
+- Sensitive data is stored locally by default.
+- Actions require merchant authorization until trust is earned.
+
+## Current Prototype
+
+This scaffold contains the runtime boundary, memory model, adapter contract, repurchase agent, action policy, and a Hermes-style evolution loop.
+
+```bash
+npm install
+npm run typecheck
+npm run demo
+```
+
+## Interactive Preview
+
+Open `preview.html` to see the product flow:
+
+- First-login platform discovery.
+- Merchant backend page mapping.
+- Element and modal memory.
+- Executable operation manual generation.
+- Natural-language task planning.
+- Hermes-style policy evolution.

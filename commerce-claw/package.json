@@ -1,0 +1,19 @@
+{
+  "name": "commerce-claw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A claw-style commerce RPA agent that observes merchant backends, builds memory, and evolves operating policies.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx examples/run-repurchase-cycle.ts"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3"
+  }
+}

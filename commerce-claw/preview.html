@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commerce Claw Preview</title>
+    <link rel="stylesheet" href="./preview/preview.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">C</div>
+          <div>
+            <div class="name">Commerce Claw</div>
+            <div class="sub">后台认知与执行 Agent</div>
+          </div>
+        </div>
+
+        <section class="panel compact">
+          <div class="label">当前商家</div>
+          <div class="merchant">
+            <strong>Demo Skin Lab</strong>
+            <span>Shopify Admin · 已授权</span>
+          </div>
+        </section>
+
+        <nav class="nav" aria-label="Agent stages">
+          <button class="nav-item active" data-stage="discover">
+            <span>01</span>
+            平台发现
+          </button>
+          <button class="nav-item" data-stage="map">
+            <span>02</span>
+            后台建图
+          </button>
+          <button class="nav-item" data-stage="manual">
+            <span>03</span>
+            说明书生成
+          </button>
+          <button class="nav-item" data-stage="execute">
+            <span>04</span>
+            自主执行
+          </button>
+          <button class="nav-item" data-stage="evolve">
+            <span>05</span>
+            自我迭代
+          </button>
+        </nav>
+
+        <section class="panel compact trust">
+          <div class="label">执行权限</div>
+          <div class="trust-row">
+            <span>观察</span>
+            <strong>自动</strong>
+          </div>
+          <div class="trust-row">
+            <span>低风险</span>
+            <strong>需确认</strong>
+          </div>
+          <div class="trust-row">
+            <span>高风险</span>
+            <strong>禁止自动</strong>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Live Preview</p>
+            <h1>首次登录后，Agent 先学会“这个后台怎么工作”。</h1>
+          </div>
+          <div class="status-pill">
+            <span class="dot"></span>
+            学习模式
+          </div>
+        </header>
+
+        <section class="hero-grid">
+          <div class="browser-card">
+            <div class="browser-top">
+              <span></span>
+              <span></span>
+              <span></span>
+              <div class="url">admin.shopify.com/store/demo/orders</div>
+            </div>
+            <div class="mock-admin">
+              <div class="admin-menu">
+                <button data-node="nav-dashboard">概览</button>
+                <button data-node="nav-orders" class="selected">订单</button>
+                <button data-node="nav-customers">客户</button>
+                <button data-node="nav-products">商品</button>
+                <button data-node="nav-discounts">折扣</button>
+                <button data-node="nav-ads">广告</button>
+              </div>
+              <div class="admin-page">
+                <div class="page-head">
+                  <div>
+                    <span class="mini-label">订单管理</span>
+                    <h2>Orders</h2>
+                  </div>
+                  <div class="page-actions">
+                    <button data-node="btn-export">导出</button>
+                    <button data-node="btn-filter">筛选</button>
+                    <button data-node="btn-create">创建订单</button>
+                  </div>
+                </div>
+                <div class="scan-target high" style="--x: 72%; --y: 20%; --w: 18%; --h: 9%"></div>
+                <div class="scan-target medium" style="--x: 18%; --y: 38%; --w: 68%; --h: 32%"></div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>订单</th>
+                      <th>客户</th>
+                      <th>金额</th>
+                      <th>状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#1041</td>
+                      <td>Zhang San</td>
+                      <td>¥145</td>
+                      <td><span class="tag paid">已支付</span></td>
+                    </tr>
+                    <tr>
+                      <td>#1040</td>
+                      <td>Li Si</td>
+                      <td>¥329</td>
+                      <td><span class="tag paid">已支付</span></td>
+                    </tr>
+                    <tr>
+                      <td>#1039</td>
+                      <td>Wang Wu</td>
+                      <td>¥89</td>
+                      <td><span class="tag pending">待处理</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="drawer">
+                  <strong>识别到悬浮面板</strong>
+                  <span>筛选条件 · 日期范围 · 订单状态 · 标签</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-card">
+            <div class="agent-header">
+              <div>
+                <p class="eyebrow">Cognitive Map</p>
+                <h2 id="stage-title">平台发现</h2>
+              </div>
+              <button class="ghost" id="run-scan">运行扫描</button>
+            </div>
+            <div class="progress">
+              <div id="progress-bar"></div>
+            </div>
+            <div id="stage-copy" class="stage-copy">
+              识别当前登录域名、后台框架、主导航、页面 URL 结构和权限状态。
+            </div>
+            <div class="signals" id="signals"></div>
+          </div>
+        </section>
+
+        <section class="lower-grid">
+          <div class="panel graph-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">后台说明书</p>
+                <h2>Agent 记住的页面与动作</h2>
+              </div>
+              <span id="manual-count">0 条</span>
+            </div>
+            <div class="manual-list" id="manual-list"></div>
+          </div>
+
+          <div class="panel command-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Natural Language Ops</p>
+                <h2>告诉它你要什么</h2>
+              </div>
+            </div>
+            <div class="command-box">
+              <textarea id="command" spellcheck="false">我要找出未来 7 天可能复购洁面产品的客户，并给他们创建定向优惠券，但发出前需要我确认。</textarea>
+              <button id="plan-action">生成执行计划</button>
+            </div>
+            <div class="plan" id="plan"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./preview/preview.js"></script>
+  </body>
+</html>
