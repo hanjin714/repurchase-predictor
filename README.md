@@ -25,7 +25,7 @@ The first useful loop is:
 
 ## Current Prototype
 
-This scaffold contains the runtime boundary, memory model, adapter contract, repurchase agent, action policy, and a Hermes-style evolution loop.
+This scaffold contains the runtime boundary, memory model, adapter contract, repurchase agent, action policy, Hermes-style evolution loop, and vertical self-purification report.
 
 ```bash
 npm install
@@ -62,6 +62,9 @@ See [Install And Run](./docs/INSTALL.md) for the full flow.
 - [Backend Cartographer](./docs/BACKEND_CARTOGRAPHER.md)
 - [Control Protocol](./docs/CONTROL_PROTOCOL.md)
 - [RPA Methodology](./docs/RPA_METHOD.md)
+- [Reference Analysis](./docs/REFERENCE_ANALYSIS.md)
+- [Vertical Strategy](./docs/VERTICAL_STRATEGY.md)
+- [Self-Purification Loop](./docs/SELF_PURIFICATION.md)
 - [MVP Plan](./docs/MVP.md)
 - [Internationalization](./docs/I18N.md)
 
